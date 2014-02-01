@@ -1,0 +1,1 @@
+Documentation for the GameMaker: Studio bytecode format.
