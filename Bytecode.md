@@ -1,5 +1,13 @@
 The GameMaker: Studio virtual machine interprets bytecode which represents the user defined portion of game logic. This page is dedicated to formally documenting the exact format of this bytecode.
 
+## Reading Bytecode
+
+The easiest way to read GM:S bytecode is to run a game using the newer debugger (post-Early Access program commencing). In the **Source** pane, right click a tab and select **Display VMASM** to swap to bytecode view.
+
+There are a few things to note about this display;
+* The view is divided into three columns. From left to right these are; the instruction addresses, the byte representation of instructions (what the machine can see) and the textual representation of instructions (easier for a human to read).
+* The byte representation of instructions are in little-endian 32-bit blocks of little-endian byte order. That is; when reading blocks, read them from left to right, however induvidual bytes in blocks should be read from right to left. This leads to a degree of confusion when identifying opcodes.
+
 ## VM Types
 
 Most instructions will encode one or more types for their operation. The following table shows all the types GM:S will correctly decode from instructions and their corresponding byte representation.
