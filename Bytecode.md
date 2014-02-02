@@ -33,7 +33,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 0x | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | a | b | c | d | e | f
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---
 **0** | | | | | | | | | | | | | [push](#wiki-0xc0-push) | | | |
-**1** | | | | | | | | | | | | | | | | |
+**1** | | | | | [pop](#wiki-0x41-pop) | | | | | | | | | | | |
 **2** | | | | | | | | | | | | | | | | |
 **3** | | | | | | | | | | | | | | | | |
 **4** | | | | | | | | | | | | | | | | |
@@ -48,6 +48,15 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **d** | | | | | | | | | | | | | | | | |
 **e** | | | | | | | | | | | | | | | | |
 **f** | | | | | | | | | | | | | | | | |
+
+### 0x41: pop
+
+The pop instruction moves a value from the stack into the destination specified. The structure of this instruction is as follows;
+
+* The first 8 bits specify the type of the source and destination. The lower wibble (ie `5` in `0x05`) is the type of the destination whereas the higher wibble is the type of the source (on the stack).
+* The next 16 bits are an object identifier. This is one of the valid object identifier scopes or an instance ID. If this is zero then it is populated by the next value on the stack.
+* The next 16 bits are unknown. When modifying a non-local property they are `0x80 0x00`, otherwise they are `0xa0 00`.
+* The remaining 32 bits make up specific metadata for the destination type. In all cases observed this has been a variable identifier.
 
 ### 0xc0: push
 
