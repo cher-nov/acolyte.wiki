@@ -91,7 +91,28 @@ The `push` instruction moves a value onto the stack. The next byte indicates the
 
 Push a floating point double onto the stack.
 
+Bits | Description
+-----|------------
+16 | Alignment padding (ignored)
+64 | 64-bit IEEE754 floating point double
 
+#### push.i
+
+Push an integer onto the stack.
+
+Bits | Description
+-----|------------
+16 | Alignment padding (ignored)
+32 | 32-bit signed integer
+
+#### push.l
+
+Push a long onto the stack.
+
+Bits | Description
+-----|------------
+16 | Alignment padding (ignored)
+32 | 64-bit signed long
 
 #### push.v
 
