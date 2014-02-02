@@ -26,15 +26,15 @@ Byte | Internal | Symbol | Type
 
 ## Instance Identifiers
 
-Some instructions encode object identifiers. This is usually encoded as a signed 16-bit field.
+Some instructions encode object identifiers. This is usually encoded as a 16-bit field.
 
 Value | Equivalence | Description
 ------|-------------|------------
 0 | n/a | The instance with ID specified by the stack head as an integer
-0xffff | self (-1) | The current instance
-0xfffe | other (-2) | The other instance
-0xfffd | all (-3) | All instances in the room
-0xfffc | noone (-4) | Nobody
+-1 | self | The current instance
+-2| other | The other instance
+-3| all | All instances in the room
+-4| noone | Nobody
 n/a | n/a | A specific instance ID
 
 ## Instructions
