@@ -24,6 +24,19 @@ Byte | Internal | Symbol | Type
 0x07 | eVMT_Instance | n/a | instance
 0x0f | eVMT_Error | e | 16-bit signed integer
 
+## Object Identifiers
+
+Some instructions encode object identifiers. This is usually encoded as a signed 16-bit field.
+
+Value | Equivalence | Description
+------|-------------|------------
+0 | n/a | The instance with ID specified by the stack head as an integer
+-1 | self | The current instance
+-2 | other | The other instance
+-3 | all | All instances in the room
+-4 | noone | Nobody
+_ | n/a | A specific instance ID
+
 ## Instructions
 
 Instructions for GameMaker: Studio are formatted in 32-bit blocks. The first byte of each instruction is an opcode and following bytes are instruction specific. Some instructions span more than a single 32-bit block.
@@ -59,7 +72,7 @@ Bits | Description
 4 | [Type](#vm-types) of source
 16 | Object identifier; if zero, populated by the next value on the stack.
 16 | Unknown
-32 | Metadata; usually a variable identifier
+16 | Metadata; usually a variable identifier
 
 ### 0xc0: push
 
