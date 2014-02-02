@@ -55,8 +55,8 @@ The pop instruction moves a value from the stack into the destination specified.
 
 Bits | Description
 -----|------------
-4 | VM Type of destination
-4 | VM Type of source
+4 | [Type](#VM-Types) of destination
+4 | [Type](#VM-Types) of source
 16 | Object identifier; if zero, populated by the next value on the stack.
 16 | Unknown
 32 | Metadata; usually a variable identifier
