@@ -24,18 +24,18 @@ Byte | Internal | Symbol | Type
 0x07 | eVMT_Instance | n/a | instance
 0x0f | eVMT_Error | e | 16-bit signed integer
 
-## Object Identifiers
+## Instance Identifiers
 
 Some instructions encode object identifiers. This is usually encoded as a signed 16-bit field.
 
 Value | Equivalence | Description
 ------|-------------|------------
 0 | n/a | The instance with ID specified by the stack head as an integer
--1 | self | The current instance
--2 | other | The other instance
--3 | all | All instances in the room
--4 | noone | Nobody
-_ | n/a | A specific instance ID
+0xffff | self (-1) | The current instance
+0xfffe | other (-2) | The other instance
+0xfffd | all (-3) | All instances in the room
+0xfffc | noone (-4) | Nobody
+n/a | n/a | A specific instance ID
 
 ## Instructions
 
@@ -70,7 +70,7 @@ Bits | Description
 -----|------------
 4 | [Type](#vm-types) of destination
 4 | [Type](#vm-types) of source
-16 | Object identifier; if zero, populated by the next value on the stack.
+16 | [Instance](#instance-identifiers)
 16 | Unknown
 16 | Metadata; usually a variable identifier
 
