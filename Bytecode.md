@@ -64,7 +64,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 
 ### 0x03: conv
 
-The conv instruction converts the type on the top of the stack into another type. The structure of this instruction is as follows;
+The `conv` instruction converts the type on the top of the stack into another type. The structure of this instruction is as follows;
 
 Bits | Description
 -----|------------
@@ -73,7 +73,7 @@ Bits | Description
 
 ### 0x41: pop
 
-The pop instruction moves a value from the stack into the destination specified. The structure of this instruction is as follows;
+The `pop` instruction moves a value from the stack into the destination specified. The structure of this instruction is as follows;
 
 Bits | Description
 -----|------------
@@ -85,6 +85,38 @@ Bits | Description
 
 ### 0xc0: push
 
-The push instruction moves a value onto the stack. The next byte indicates the kind of push as a VM Type.
+The `push` instruction moves a value onto the stack. The next byte indicates the kind of push as a VM Type, and the proceeding bytes are type-specific;
 
 #### push.d
+
+Push a floating point double onto the stack.
+
+
+
+#### push.v
+
+Push a variable onto the stack. The variable can be scoped to another object.
+
+Bits | Description
+-----|------------
+16 | [Instance](#instance-identifiers)
+16 | Unknown
+16 | Variable identifier
+
+#### push.s
+
+Push a string onto the stack.
+
+Bits | Description
+-----|------------
+16 | Alignment padding (ignored)
+32 | String identifier
+
+#### push.e
+
+Push a 16-bit error identifier onto the stack. GameMaker: Studio uses this instruction to push small values onto the stack.
+
+Bits | Description
+-----|------------
+16 | 16-bit signed integer
+
