@@ -48,7 +48,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **0** | | | | | | | | | | | | | [push](#0xc0-push) | | | |
 **1** | | | | | [pop](#0x41-pop) | | | | | | | | | | | |
 **2** | | | | | | | | | | | | | | | | |
-**3** | | | | | | | | | | | | | | | | |
+**3** | [conv](#0x03-conv) | | | | | | | | | | | | | | | |
 **4** | | | | | | | | | | | | | | | | |
 **5** | | | | | | | | | | | | | | | | |
 **6** | | | | | | | | | | | | | | | | |
@@ -61,6 +61,15 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **d** | | | | | | | | | | | | | | | | |
 **e** | | | | | | | | | | | | | | | | |
 **f** | | | | | | | | | | | | | | | | |
+
+### 0x03: conv
+
+The conv instruction converts the type on the top of the stack into another type. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of stack head
+4 | [Type](#vm-types) to be converted into
 
 ### 0x41: pop
 
