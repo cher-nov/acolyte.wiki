@@ -32,8 +32,8 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 
 0x | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | a | b | c | d | e | f
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---
-**0** | | | | | | | | | | | | | [push](#wiki-0xc0-push) | | | |
-**1** | | | | | [pop](#wiki-0x41-pop) | | | | | | | | | | | |
+**0** | | | | | | | | | | | | | [push](#0xc0-push) | | | |
+**1** | | | | | [pop](#0x41-pop) | | | | | | | | | | | |
 **2** | | | | | | | | | | | | | | | | |
 **3** | | | | | | | | | | | | | | | | |
 **4** | | | | | | | | | | | | | | | | |
@@ -55,8 +55,8 @@ The pop instruction moves a value from the stack into the destination specified.
 
 Bits | Description
 -----|------------
-4 | [Type](#VM-Types) of destination
-4 | [Type](#VM-Types) of source
+4 | [Type](#vm-types) of destination
+4 | [Type](#vm-types) of source
 16 | Object identifier; if zero, populated by the next value on the stack.
 16 | Unknown
 32 | Metadata; usually a variable identifier
