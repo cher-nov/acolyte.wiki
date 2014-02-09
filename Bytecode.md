@@ -59,7 +59,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **b** | | | | | | | | | | | | | | | | |
 **c** | | | | | | | | | | | | | | | | |
 **d** | | | | | | | | | | [ret](#0x9d-ret) | | | | | | |
-**e** | | | | | | | | | | | | | | | | |
+**e** | | | | | | | | | | [exit](#0x9e-exit) | | | | | | |
 **f** | | | | | | | | | | [popz](#0x9f-popz) | | | | | | |
 
 ### 0x03: conv
