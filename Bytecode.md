@@ -77,8 +77,8 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **7** | [mod](#0x07-mod) | | | | | | | | | | | [b](#0xb7-b) | | | | |
 **8** | [add](#0x08-add) | | | | | | | | | | | [bt](#0xb8-bt) | | | | |
 **9** | [sub](#0x09-sub) | | | | | | | | | | | [bf](#0xb9-bf) | | | | |
-**a** | | | | | | | | | | | | | | [call](#0xda-call) | | |
-**b** | | | | | | | | | | | | | | | | |
+**a** | [and](#0x0a-and) | | | | | | | | | | | | | [call](#0xda-call) | | |
+**b** | [or](#0x0b-or) | | | | | | | | | | | | | | | |
 **c** | | | | | | | | | | | | | | | | |
 **d** | | | | | | | | | | [ret](#0x9d-ret) | | | | | | |
 **e** | [not](#0x0e-not) | | | | | | | | | [exit](#0x9e-exit) | | | | | | |
@@ -159,9 +159,31 @@ Bits | Description
 
 This instruction is analogous to the `-` operator.
 
+### 0x0a: and
+
+The `and` instruction performs a bitwise AND operation on the two values at the top of the stack. The result is pushed onto the top of the stack as the type of the left operand and the two slots on the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+This instruction is analogous to the `&` operator.
+
+### 0x0b: or
+
+The `or` instruction performs a bitwise OR operation on the two values at the top of the stack. The result is pushed onto the top of the stack as the type of the left operand and the two slots on the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+This instruction is analogous to the `|` operator.
+
 ### 0x0e: not
 
-The `not` instruction performs a bitwise not operation on the value at the top of the stack. The result is pushed onto the top of the stack in the indicated type and the slot previously on the stack is removed. The structure of the instruction is as follows;
+The `not` instruction performs a bitwise NOT operation on the value at the top of the stack. The result is pushed onto the top of the stack in the indicated type and the slot previously on the stack is removed. The structure of the instruction is as follows;
 
 Bits | Description
 -----|------------
