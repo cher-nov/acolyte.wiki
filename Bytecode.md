@@ -58,7 +58,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **a** | | | | | | | | | | | | | | | | |
 **b** | | | | | | | | | | | | | | | | |
 **c** | | | | | | | | | | | | | | | | |
-**d** | | | | | | | | | | | [ret](#0x9d-ret) | | | | | |
+**d** | | | | | | | | | | [ret](#0x9d-ret) | | | | | | |
 **e** | | | | | | | | | | | | | | | | |
 **f** | | | | | | | | | | | | | | | | |
 
