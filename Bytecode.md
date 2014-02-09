@@ -53,7 +53,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **5** | | | | | | | | | | | | | | | | |
 **6** | | | | | | | | | | | | | | | | |
 **7** | | | | | | | | | | | | [b](#0xb7-b) | | | | |
-**8** | | | | | | | | | | | | | | | | |
+**8** | | | | | | | | | | | | [bt](#0xb8-bt) | | | | |
 **9** | | | | | | | | | | | | [bf](#0xb9-bf) | | | | |
 **a** | | | | | | | | | | | | | | | | |
 **b** | | | | | | | | | | | | | | | | |
@@ -94,9 +94,18 @@ Bits | Description
 
 If the second parameter of this instruction is zero, an infinite loop is produced.
 
+### 0xb8: bt
+
+The `bt` instruction branches if the boolean at the top of the stack is `true`. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+8 | Alignment padding (ignored)
+16 | 16-bit signed integer number of standard size instructions (32-bits each) to jump
+
 ### 0xb9: bf
 
-The `bf` instruction branches if the boolean on the top of the stack is true. The structure of this instruction is as follows;
+The `bf` instruction branches if the boolean on the top of the stack is `false`. The structure of this instruction is as follows;
 
 Bits | Description
 -----|------------
