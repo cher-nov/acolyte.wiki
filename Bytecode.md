@@ -220,7 +220,7 @@ Bits | Description
 16 | Variable load type
 16 | Variable identifier
 
-If the variable load type is `0x1`, then the target is treated as an array and the array index is loaded from the stack (see [Arrays](#arrays)). In other cases where the variable is not, this field is often `0xa001` and the variable is treated as a regular variable.
+If the variable load type is `0x1`, then the target is treated as an array and the array index is loaded from the top of the stack (see [Arrays](#arrays)). In other cases this field is often `0xa001` and the variable is treated as a regular variable.
 
 #### push.s
 
