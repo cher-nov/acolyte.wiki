@@ -56,9 +56,9 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 0x | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | a | b | c | d | e | f
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---
 **0** | | | | | | | | | | | | | [push](#0xc0-push) | | | |
-**1** | | | | | [pop](#0x41-pop) | | | | | | | | | | | |
+**1** | | [slt](#0x11-slt) | | | [pop](#0x41-pop) | | | | | | | | | | | |
 **2** | | | | | | | | | | | | | | | | |
-**3** | [conv](#0x03-conv) | | | | | | | | | | | | | | | |
+**3** | [conv](#0x03-conv) | [seq](#0x13-seq) | | | | | | | | | | | | | | |
 **4** | [mul](#0x04-mul) | | | | | | | | | | | | | | | |
 **5** | [div](#0x05-div) | | | | | | | | | | | | | | | |
 **6** | [rem](#0x06-rem) | [sgt](#0x16-sgt) | | | | | | | | | | | | | | |
@@ -146,6 +146,28 @@ Bits | Description
 4 | [Type](#vm-types) of second stack slot
 
 This instruction is analogous to the `-` operator.
+
+### 0x11: slt
+
+The `slt` instruction checks whether the second value on the stack is less than the top of the stack, with the property that both are signed. The result is pushed onto the top of the stack as a boolean and the two slots on the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+Although the intention was that this instruction was to be used for signed comparison, since this instruction is analogous to the `<` operator, it's also used in lexicographical string comparison, i.e `str < "foo"`.
+
+### 0x13: seq
+
+The `seq` instruction checks whether the two values on the top of the stack are equal, with the property that both are signed. The result is pushed onto the top of the stack as a boolean and the two slots on the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+Since this instruction is analogous to the `==` operator, it's also used in lexicographical string comparison, i.e `str == "foo"`.
 
 ### 0x16: sgt
 
