@@ -69,7 +69,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---
 **0** | | | | | | | | | | | | | [push](#0xc0-push) | | | |
 **1** | | [slt](#0x11-slt) | | | [pop](#0x41-pop) | | | | | | | | | | | |
-**2** | | | | | | | | | | | | | | | | |
+**2** | | | | | | | | [dup](#0x82-dup) | | | | | | | | |
 **3** | [conv](#0x03-conv) | [seq](#0x13-seq) | | | | | | | | | | | | | | |
 **4** | [mul](#0x04-mul) | | | | | | | | | | | | | | | |
 **5** | [div](#0x05-div) | | | | | | | | | | | | | | | |
@@ -203,6 +203,14 @@ Bits | Description
 16 | [Instance](#instance-identifiers)
 16 | Unknown
 16 | Metadata; usually a variable identifier
+
+### 0x82: dup
+
+The `dup` instruction duplicates the value at the top of the stack.
+
+Bits | Description
+-----|------------
+8 | [Type](#vm-types) of top of stack
 
 ### 0x9d: ret
 
