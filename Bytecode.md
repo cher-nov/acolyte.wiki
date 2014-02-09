@@ -64,7 +64,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **6** | [rem](#0x06-rem) | [sgt](#0x16-sgt) | | | | | | | | | | | | | | |
 **7** | [mod](#0x07-mod) | | | | | | | | | | | [b](#0xb7-b) | | | | |
 **8** | [add](#0x08-add) | | | | | | | | | | | [bt](#0xb8-bt) | | | | |
-**9** | | | | | | | | | | | | [bf](#0xb9-bf) | | | | |
+**9** | [sub](#0x09-sub) | | | | | | | | | | | [bf](#0xb9-bf) | | | | |
 **a** | | | | | | | | | | | | | | | | |
 **b** | | | | | | | | | | | | | | | | |
 **c** | | | | | | | | | | | | | | | | |
@@ -123,7 +123,7 @@ Bits | Description
 4 | [Type](#vm-types) of first stack slot (top)
 4 | [Type](#vm-types) of second stack slot
 
-This instruction is analogous to the `mod` operator.
+This instruction is analogous to the `%` operator.
 
 ### 0x08: add
 
@@ -135,6 +135,17 @@ Bits | Description
 4 | [Type](#vm-types) of second stack slot
 
 Since this instruction is analogous to the `+` operator, it's also used to concatenate strings.
+
+### 0x09: sub
+
+The `sub` instruction subtracts the second value on the stack by the value on the top of the stack. The result is pushed onto the top of the stack as a variable and the two slots on the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+This instruction is analogous to the `-` operator.
 
 ### 0x16: sgt
 
