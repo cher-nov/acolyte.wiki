@@ -91,6 +91,18 @@ Bits | Description
 -----|------------
 8 | [Type](#vm-types) of top of stack
 
+Note that GM:S will only emit `ret.v` instructions.
+
+### 0x9e: exit
+
+The `exit` instruction exits the current scope. If the current scope is a script, it will return 0. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+8 | [Type](#vm-types) to return
+
+Note that GM:S will only emit `exit.i` instructions.
+
 ### 0x9f: popz
 
 The `popz` instruction discards the value on the top of the stack. This is used to i.e. discard the return value of a function. The structure of this instruction is as follows;
