@@ -79,7 +79,7 @@ Bits | Description
 
 ### 0x08: add
 
-The `add` instruction adds the two values on the top of the stack together. The structure of this instruction is as follows;
+The `add` instruction adds the two values on the top of the stack together. The result is pushed onto the top of the stack as a variable. The structure of this instruction is as follows;
 
 Bits | Description
 -----|------------
@@ -87,6 +87,15 @@ Bits | Description
 4 | [Type](#vm-types) of second stack slot
 
 Since this instruction is analogous to the `+` operator, it's also used to concatenate strings.
+
+### 0x16: sgt
+
+The `sgt` instruction checks whether the second value on the stack is greater than the top of the stack, with the property that both are signed. The result is pushed onto the top of the stack as a boolean. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
 
 ### 0x41: pop
 
