@@ -97,6 +97,8 @@ Bits | Description
 4 | [Type](#vm-types) of first stack slot (top)
 4 | [Type](#vm-types) of second stack slot
 
+Although the intention was that this instruction was to be used for signed comparison, since this instruction is analogous to the `>` operator, it's also used in lexicographical string comparison, i.e `str > "foo"`.
+
 ### 0x41: pop
 
 The `pop` instruction moves a value from the stack into the destination specified. The structure of this instruction is as follows;
