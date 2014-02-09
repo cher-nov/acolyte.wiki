@@ -56,7 +56,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **2** | | | | | | | | | | | | | | | | |
 **3** | [conv](#0x03-conv) | | | | | | | | | | | | | | | |
 **4** | [mul](#0x04-mul) | | | | | | | | | | | | | | | |
-**5** | | | | | | | | | | | | | | | | |
+**5** | [div](#0x05-div) | | | | | | | | | | | | | | | |
 **6** | | [sgt](#0x16-sgt) | | | | | | | | | | | | | | |
 **7** | | | | | | | | | | | | [b](#0xb7-b) | | | | |
 **8** | [add](#0x08-add)| | | | | | | | | | | [bt](#0xb8-bt) | | | | |
@@ -87,6 +87,17 @@ Bits | Description
 4 | [Type](#vm-types) of second stack slot
 
 Since this instruction is analogous to the `*` operator, it's also used to repeat strings.
+
+### 0x05: div
+
+The `div` instruction divides the second value on the stack by the value at the top of the stack. The result is pushed onto the top of the stack as a variable and the two slots are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+This instruction is analogous to the `/` operator.
 
 ### 0x08: add
 
