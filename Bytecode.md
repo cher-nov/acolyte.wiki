@@ -71,7 +71,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **1** | | [slt](#0x11-slt) | | | [pop](#0x41-pop) | | | | | | | | | | | |
 **2** | | | | | | | | | [dup](#0x82-dup) | | | | | | | |
 **3** | [conv](#0x03-conv) | [seq](#0x13-seq) | | | | | | | | | | | | | | |
-**4** | [mul](#0x04-mul) | | | | | | | | | | | | | | | |
+**4** | [mul](#0x04-mul) | [sne](#0x14-sne) | | | | | | | | | | | | | | |
 **5** | [div](#0x05-div) | | | | | | | | | | | | | | | |
 **6** | [rem](#0x06-rem) | [sgt](#0x16-sgt) | | | | | | | | | | | | | | |
 **7** | [mod](#0x07-mod) | | | | | | | | | | | [b](#0xb7-b) | | | | |
@@ -180,6 +180,17 @@ Bits | Description
 4 | [Type](#vm-types) of second stack slot
 
 Since this instruction is analogous to the `==` operator, it's also used in lexicographical string comparison, i.e `str == "foo"`.
+
+### 0x14: sne
+
+The `sne` instruction checks whether the two values on the top of the stack are **not** equal, with the property that both are signed. The result is pushed onto the top of the stack as a boolean and the two slots on the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+Since this instruction is analogous to the `!=` operator, it's also used in lexicographical string comparison, i.e `str == "foo"`.
 
 ### 0x16: sgt
 
