@@ -83,6 +83,10 @@ Bits | Description
 16 | Unknown
 16 | Metadata; usually a variable identifier
 
+### 0x9d: ret
+
+The `ret` instruction returns from the current scope with the value on the top of the stack.
+
 ### 0xb7: b
 
 The `b` instruction is an uncondition branch. The structure of this instruction is as follows;
