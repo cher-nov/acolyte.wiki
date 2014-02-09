@@ -190,7 +190,7 @@ Bits | Description
 4 | [Type](#vm-types) of first stack slot (top)
 4 | [Type](#vm-types) of second stack slot
 
-Since this instruction is analogous to the `!=` operator, it's also used in lexicographical string comparison, i.e `str == "foo"`.
+Since this instruction is analogous to the `!=` operator, it's also used in lexicographical string comparison, i.e `str != "foo"`.
 
 ### 0x16: sgt
 
