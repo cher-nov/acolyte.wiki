@@ -55,7 +55,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **1** | | | | | [pop](#0x41-pop) | | | | | | | | | | | |
 **2** | | | | | | | | | | | | | | | | |
 **3** | [conv](#0x03-conv) | | | | | | | | | | | | | | | |
-**4** | | | | | | | | | | | | | | | | |
+**4** | [mul](#0x04-mul) | | | | | | | | | | | | | | | |
 **5** | | | | | | | | | | | | | | | | |
 **6** | | [sgt](#0x16-sgt) | | | | | | | | | | | | | | |
 **7** | | | | | | | | | | | | [b](#0xb7-b) | | | | |
@@ -66,7 +66,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **c** | | | | | | | | | | | | | | | | |
 **d** | | | | | | | | | | [ret](#0x9d-ret) | | | | | | |
 **e** | | | | | | | | | | [exit](#0x9e-exit) | | | | | | |
-**f** | | | | | | | | | | [popz](#0x9f-popz) | | | | | | |
+**f** | | | | | | | | | | [popz](#0x9f-popz) | | | | | | | [break](#0xff-break)
 
 ### 0x03: conv
 
@@ -77,9 +77,20 @@ Bits | Description
 4 | [Type](#vm-types) to be converted into
 4 | [Type](#vm-types) of stack head
 
+### 0x04: mul
+
+The `mul` instruction multiplies the two values on the top of the stack together. The result is pushed onto the top of the stack as a variable and the two slots on the top of the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+Since this instruction is analogous to the `*` operator, it's also used to repeat strings.
+
 ### 0x08: add
 
-The `add` instruction adds the two values on the top of the stack together. The result is pushed onto the top of the stack as a variable. The structure of this instruction is as follows;
+The `add` instruction adds the two values on the top of the stack together. The result is pushed onto the top of the stack as a variable and the two slots on the stack are removed. The structure of this instruction is as follows;
 
 Bits | Description
 -----|------------
@@ -90,7 +101,7 @@ Since this instruction is analogous to the `+` operator, it's also used to conca
 
 ### 0x16: sgt
 
-The `sgt` instruction checks whether the second value on the stack is greater than the top of the stack, with the property that both are signed. The result is pushed onto the top of the stack as a boolean. The structure of this instruction is as follows;
+The `sgt` instruction checks whether the second value on the stack is greater than the top of the stack, with the property that both are signed. The result is pushed onto the top of the stack as a boolean and the two slots on the stack are removed. The structure of this instruction is as follows;
 
 Bits | Description
 -----|------------
@@ -225,4 +236,15 @@ Push a 16-bit error identifier onto the stack. GameMaker: Studio uses this instr
 Bits | Description
 -----|------------
 16 | 16-bit signed integer
+
+### 0xff: break
+
+The `break` instruction will break if the top of the stack contains the specified value. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+8 | [Type](#vm-types) of top of stack (always `e`)
+16 | 16-bit signed integer to break upon
+
+When enabled, GM:S will emit this instruction to guard on invalid array access.
 
