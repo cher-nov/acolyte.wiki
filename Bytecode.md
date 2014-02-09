@@ -206,7 +206,7 @@ Bits | Description
 
 ### 0x82: dup
 
-The `dup` instruction duplicates the value at the top of the stack.
+The `dup` instruction duplicates the value at the top of the stack, consuming another stack slot. The structure of this instruction is as follows;
 
 Bits | Description
 -----|------------
