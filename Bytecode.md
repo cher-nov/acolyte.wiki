@@ -12,7 +12,7 @@ There are a few things to note about this display;
 
 An analysis of the GM:S Bytecode reveals that contrary to what people would believe, a number of passes touch the bytecode before it is finalized. These can be responsible for VMASM which differs slightly to the original code. The passes discovered are as follows;
 
-* *Constant propagation:* operations on constants are folded into single constants, ie `3 + 3` becomes `6` at compile time.
+* **Constant propagation:** operations on constants are folded into single constants, ie `3 + 3` becomes `6` at compile time.
 
 ## VM Types
 
@@ -59,7 +59,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **5** | | | | | | | | | | | | | | | | |
 **6** | | | | | | | | | | | | | | | | |
 **7** | | | | | | | | | | | | [b](#0xb7-b) | | | | |
-**8** | | | | | | | | | | | | [bt](#0xb8-bt) | | | | |
+**8** | [add](#0x08-add)| | | | | | | | | | | [bt](#0xb8-bt) | | | | |
 **9** | | | | | | | | | | | | [bf](#0xb9-bf) | | | | |
 **a** | | | | | | | | | | | | | | | | |
 **b** | | | | | | | | | | | | | | | | |
@@ -76,6 +76,15 @@ Bits | Description
 -----|------------
 4 | [Type](#vm-types) to be converted into
 4 | [Type](#vm-types) of stack head
+
+### 0x08: add
+
+The `add` instruction adds the two values on the top of the stack together. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
 
 ### 0x41: pop
 
