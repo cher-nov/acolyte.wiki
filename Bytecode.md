@@ -60,7 +60,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **c** | | | | | | | | | | | | | | | | |
 **d** | | | | | | | | | | [ret](#0x9d-ret) | | | | | | |
 **e** | | | | | | | | | | | | | | | | |
-**f** | | | | | | | | | | | | | | | | |
+**f** | | | | | | | | | | [popz](#0x9f-popz) | | | | | | |
 
 ### 0x03: conv
 
@@ -89,7 +89,15 @@ The `ret` instruction returns from the current scope with the value on the top o
 
 Bits | Description
 -----|------------
-8 | [Type](#vm-types) to return
+8 | [Type](#vm-types) of top of stack
+
+### 0x9f: popz
+
+The `popz` instruction discards the value on the top of the stack. This is used to i.e. discard the return value of a function. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+8 | [Type](#vm-types) of top of stack
 
 ### 0xb7: b
 
