@@ -61,9 +61,9 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **3** | [conv](#0x03-conv) | | | | | | | | | | | | | | | |
 **4** | [mul](#0x04-mul) | | | | | | | | | | | | | | | |
 **5** | [div](#0x05-div) | | | | | | | | | | | | | | | |
-**6** | | [sgt](#0x16-sgt) | | | | | | | | | | | | | | |
-**7** | | | | | | | | | | | | [b](#0xb7-b) | | | | |
-**8** | [add](#0x08-add)| | | | | | | | | | | [bt](#0xb8-bt) | | | | |
+**6** | [rem](#0x06-rem) | [sgt](#0x16-sgt) | | | | | | | | | | | | | | |
+**7** | [mod](#0x07-mod) | | | | | | | | | | | [b](#0xb7-b) | | | | |
+**8** | [add](#0x08-add) | | | | | | | | | | | [bt](#0xb8-bt) | | | | |
 **9** | | | | | | | | | | | | [bf](#0xb9-bf) | | | | |
 **a** | | | | | | | | | | | | | | | | |
 **b** | | | | | | | | | | | | | | | | |
@@ -102,6 +102,28 @@ Bits | Description
 4 | [Type](#vm-types) of second stack slot
 
 This instruction is analogous to the `/` operator.
+
+### 0x06: rem
+
+The `rem` instruction calculates the remainder of the second value on the stack when divided by the value at the top of the stack. The result is pushed onto the top of the stack as a variable and the two slots are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+This instruction is analogous to the `rem` operator.
+
+### 0x07: mod
+
+The `mod` instruction performs the modulo of the second value on the stack by the value at the top of the stack. The result is pushed onto the top of the stack as a variable and the two slots are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+This instruction is analogous to the `mod` operator.
 
 ### 0x08: add
 
