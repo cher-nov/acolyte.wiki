@@ -12,7 +12,7 @@ There are a few things to note about this display;
 
 There is an implicit [ret](#0x9d-ret) inserted by the runtime after the last instruction of a script. This is not shown in the GM:S debugger. As a result, some jumps may appear to jump outside the disassembled area, when they are actually jumping to this implicit instruction.
 
-## Optimization Passes
+### Optimization Passes
 
 An analysis of the GM:S Bytecode reveals that contrary to what people would believe, a number of passes touch the bytecode before it is finalized. These can be responsible for VMASM which differs slightly to the original code. The passes discovered are as follows;
 
@@ -47,6 +47,18 @@ Value | Equivalence | Description
 -4| noone | Nobody
 n/a | n/a | A specific instance ID
 
+## Calling Convention
+
+The GM:S calling convention is as follows;
+* Arguments are converted to type variable and placed on the stack from right to left, that is, the first argument is at the top of the stack
+* When a function returns, it places its return value at the top of the stack where the calling scope can access it via [pop](#0x41-pop) or discard it via [popz](#0x9f-popz).
+
+## Arrays
+
+Arrays are not considered as a concrete type. Arrays are all handled as 1-dimensional; 2-dimensional arrays are first converted to 1-dimensional arrays by multiplying the first index by `32000`.
+
+As such, the upper bound of arrays are `32000`. The runner does not automatically check array indices to be positive; these checks are inserted as [break](#0xff-break) instructions and can be disabled in the compile options for higher performance.
+
 ## Instructions
 
 Instructions for GameMaker: Studio are formatted in 32-bit blocks. The first byte of each instruction is an opcode and following bytes are instruction specific. Some instructions span more than a single 32-bit block.
@@ -65,7 +77,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **7** | [mod](#0x07-mod) | | | | | | | | | | | [b](#0xb7-b) | | | | |
 **8** | [add](#0x08-add) | | | | | | | | | | | [bt](#0xb8-bt) | | | | |
 **9** | [sub](#0x09-sub) | | | | | | | | | | | [bf](#0xb9-bf) | | | | |
-**a** | | | | | | | | | | | | | | | | |
+**a** | | | | | | | | | | | | | | [call](#0xda-call) | | |
 **b** | | | | | | | | | | | | | | | | |
 **c** | | | | | | | | | | | | | | | | |
 **d** | | | | | | | | | | [ret](#0x9d-ret) | | | | | | |
@@ -308,6 +320,18 @@ Push a 16-bit error identifier onto the stack. GameMaker: Studio uses this instr
 Bits | Description
 -----|------------
 16 | 16-bit signed integer
+
+### 0xda: call
+
+The `call` instruction dispatches control to a function or script. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+8 | [Type](#vm-types) of return (always `i`)
+16 | 16-bit unsigned number of arguments supplied on the stack
+32 | A unique function identifier
+
+See the [Calling Convention](#calling-convention) for more information.
 
 ### 0xff: break
 
