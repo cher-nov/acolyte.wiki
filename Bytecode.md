@@ -57,7 +57,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **3** | [conv](#0x03-conv) | | | | | | | | | | | | | | | |
 **4** | | | | | | | | | | | | | | | | |
 **5** | | | | | | | | | | | | | | | | |
-**6** | | | | | | | | | | | | | | | | |
+**6** | | [sgt](#0x16-sgt) | | | | | | | | | | | | | | |
 **7** | | | | | | | | | | | | [b](#0xb7-b) | | | | |
 **8** | [add](#0x08-add)| | | | | | | | | | | [bt](#0xb8-bt) | | | | |
 **9** | | | | | | | | | | | | [bf](#0xb9-bf) | | | | |
