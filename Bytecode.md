@@ -69,10 +69,10 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---
 **0** | | | | | | | | | | | | | [push](#0xc0-push) | | | |
 **1** | | [slt](#0x11-slt) | | | [pop](#0x41-pop) | | | | | | | | | | | |
-**2** | | | | | | | | | [dup](#0x82-dup) | | | | | | | |
+**2** | | [sle](#0x12-sle) | | | | | | | [dup](#0x82-dup) | | | | | | | |
 **3** | [conv](#0x03-conv) | [seq](#0x13-seq) | | | | | | | | | | | | | | |
 **4** | [mul](#0x04-mul) | [sne](#0x14-sne) | | | | | | | | | | | | | | |
-**5** | [div](#0x05-div) | | | | | | | | | | | | | | | |
+**5** | [div](#0x05-div) | [sge](#0x15-sge) | | | | | | | | | | | | | | |
 **6** | [rem](#0x06-rem) | [sgt](#0x16-sgt) | | | | | | | | | | | | | | |
 **7** | [mod](#0x07-mod) | | | | | | | | | | | [b](#0xb7-b) | | | | |
 **8** | [add](#0x08-add) | | | | | | | | | | | [bt](#0xb8-bt) | | | | |
@@ -170,6 +170,17 @@ Bits | Description
 
 Since this instruction is analogous to the `<` operator, it's also used in lexicographical string comparison, i.e `str < "foo"`.
 
+### 0x12: sle
+
+The `sle` instruction checks whether the second value on the stack is less than or equal to the top of the stack, with the property that both are signed. The result is pushed onto the top of the stack as a boolean and the two slots on the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+Since this instruction is analogous to the `<=` operator, it's also used in lexicographical string comparison, i.e `str < "foo"`.
+
 ### 0x13: seq
 
 The `seq` instruction checks whether the two values on the top of the stack are equal, with the property that both are signed. The result is pushed onto the top of the stack as a boolean and the two slots on the stack are removed. The structure of this instruction is as follows;
@@ -191,6 +202,17 @@ Bits | Description
 4 | [Type](#vm-types) of second stack slot
 
 Since this instruction is analogous to the `!=` operator, it's also used in lexicographical string comparison, i.e `str != "foo"`.
+
+### 0x15: sge
+
+The `sge` instruction checks whether the second value on the stack is greater than or equal to the top of the stack, with the property that both are signed. The result is pushed onto the top of the stack as a boolean and the two slots on the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
+
+Since this instruction is analogous to the `>=` operator, it's also used in lexicographical string comparison, i.e `str > "foo"`.
 
 ### 0x16: sgt
 
