@@ -86,6 +86,8 @@ Bits | Description
 4 | [Type](#vm-types) of first stack slot (top)
 4 | [Type](#vm-types) of second stack slot
 
+Since this instruction is analogous to the `+` operator, it's also used to concatenate strings.
+
 ### 0x41: pop
 
 The `pop` instruction moves a value from the stack into the destination specified. The structure of this instruction is as follows;
