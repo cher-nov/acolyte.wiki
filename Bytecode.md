@@ -54,7 +54,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **6** | | | | | | | | | | | | | | | | |
 **7** | | | | | | | | | | | | | | | | |
 **8** | | | | | | | | | | | | | | | | |
-**9** | | | | | | | | | | | | | | | | |
+**9** | | | | | | | | | | | [b](0xb7-b) | | [bf](0xb9-bf) | | | |
 **a** | | | | | | | | | | | | | | | | |
 **b** | | | | | | | | | | | | | | | | |
 **c** | | | | | | | | | | | | | | | | |
@@ -68,8 +68,8 @@ The `conv` instruction converts the type on the top of the stack into another ty
 
 Bits | Description
 -----|------------
-4 | [Type](#vm-types) of stack head
 4 | [Type](#vm-types) to be converted into
+4 | [Type](#vm-types) of stack head
 
 ### 0x41: pop
 
@@ -82,6 +82,26 @@ Bits | Description
 16 | [Instance](#instance-identifiers)
 16 | Unknown
 16 | Metadata; usually a variable identifier
+
+### 0xb7: b
+
+The `b` instruction is an uncondition branch. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+8 | Alignment padding (ignored)
+16 | 16-bit signed integer number of standard size instructions (32-bits each) to jump
+
+If the second parameter of this instruction is zero, an infinite loop is produced.
+
+### 0xb9: bf
+
+The `bf` instruction branches if the boolean on the top of the stack is true. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+8 | Alignment padding (ignored)
+16 | 16-bit signed integer number of standard size instructions (32-bits each) to jump
 
 ### 0xc0: push
 
@@ -140,4 +160,3 @@ Push a 16-bit error identifier onto the stack. GameMaker: Studio uses this instr
 Bits | Description
 -----|------------
 16 | 16-bit signed integer
-
