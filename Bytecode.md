@@ -58,7 +58,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **a** | | | | | | | | | | | | | | | | |
 **b** | | | | | | | | | | | | | | | | |
 **c** | | | | | | | | | | | | | | | | |
-**d** | | | | | | | | | | | | | | | | |
+**d** | | | | | | | | | | | [ret](#0x9d-ret) | | | | | |
 **e** | | | | | | | | | | | | | | | | |
 **f** | | | | | | | | | | | | | | | | |
 
@@ -86,6 +86,10 @@ Bits | Description
 ### 0x9d: ret
 
 The `ret` instruction returns from the current scope with the value on the top of the stack.
+
+Bits | Description
+-----|------------
+8 | [Type](#vm-types) to return
 
 ### 0xb7: b
 
