@@ -79,7 +79,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **9** | [sub](#0x09-sub) | | | | | | | | | | | [bf](#0xb9-bf) | | | | |
 **a** | [and](#0x0a-and) | | | | | | | | | | | | | [call](#0xda-call) | | |
 **b** | [or](#0x0b-or) | | | | | | | | | | | [pushenv](#0xbb-pushenv) | | | | |
-**c** | | | | | | | | | | | | [popenv](0xbc-popenv) | | | | |
+**c** | | | | | | | | | | | | [popenv](#0xbc-popenv) | | | | |
 **d** | | | | | | | | | | [ret](#0x9d-ret) | | | | | | |
 **e** | [not](#0x0e-not) | | | | | | | | | [exit](#0x9e-exit) | | | | | | |
 **f** | | | | | | | | | | [popz](#0x9f-popz) | | | | | | [break](#0xff-break) |
@@ -312,8 +312,7 @@ The `b` instruction is an uncondition branch. The structure of this instruction 
 
 Bits | Description
 -----|------------
-8 | Alignment padding (ignored)
-16 | 16-bit signed integer number of standard size instructions (32-bits each) to jump
+24 | 24-bit signed integer number of standard size instructions (32-bits each) to jump
 
 If the second parameter of this instruction is zero, an infinite loop is produced.
 
@@ -323,8 +322,7 @@ The `bt` instruction branches if the boolean at the top of the stack is `true`. 
 
 Bits | Description
 -----|------------
-8 | Alignment padding (ignored)
-16 | 16-bit signed integer number of standard size instructions (32-bits each) to jump
+24 | 24-bit signed integer number of standard size instructions (32-bits each) to jump
 
 ### 0xb9: bf
 
@@ -332,8 +330,7 @@ The `bf` instruction branches if the boolean on the top of the stack is `false`.
 
 Bits | Description
 -----|------------
-8 | Alignment padding (ignored)
-16 | 16-bit signed integer number of standard size instructions (32-bits each) to jump
+24 | 24-bit signed integer number of standard size instructions (32-bits each) to jump
 
 ### 0xbb: pushenv
 
@@ -341,7 +338,7 @@ Pushes the current environment onto the environmental stack and creates a new en
 
 Bits | Description
 -----|------------
-24 | 16-bit signed integer number of standard size instructions (32-bits each) to jump on error
+24 | 24-bit signed integer number of standard size instructions (32-bits each) to jump on error
 
 ### 0xbc: popenv
 
@@ -349,7 +346,8 @@ Discards the current environment and restores the previous environment from the 
 
 Bits | Description
 -----|------------
-24 | 16-bit signed integer number of standard size instructions (32-bits each) pointer to corresponding [pushenv](#0xbb-pushenv). Usage is unknown.
+8 | Unknown
+16 | 16-bit signed integer number of standard size instructions (32-bits each) pointer to corresponding [pushenv](#0xbb-pushenv). Usage is unknown.
 
 ### 0xc0: push
 
