@@ -81,7 +81,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **b** | | | | | | | | | | | | | | | | |
 **c** | | | | | | | | | | | | | | | | |
 **d** | | | | | | | | | | [ret](#0x9d-ret) | | | | | | |
-**e** | | | | | | | | | | [exit](#0x9e-exit) | | | | | | |
+**e** | [not](#0x0e-not) | | | | | | | | | [exit](#0x9e-exit) | | | | | | |
 **f** | | | | | | | | | | [popz](#0x9f-popz) | | | | | | [break](#0xff-break) |
 
 ### 0x03: conv
@@ -158,6 +158,17 @@ Bits | Description
 4 | [Type](#vm-types) of second stack slot
 
 This instruction is analogous to the `-` operator.
+
+### 0x0e: not
+
+The `not` instruction performs a bitwise not operation on the value at the top of the stack. The result is pushed onto the top of the stack in the indicated type and the slot previously on the stack is removed. The structure of the instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of top of stack
+4 | [Type](#vm-types) of result
+
+This instruction is analogous to the `!` operator.
 
 ### 0x11: slt
 
