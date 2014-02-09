@@ -52,9 +52,9 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **4** | | | | | | | | | | | | | | | | |
 **5** | | | | | | | | | | | | | | | | |
 **6** | | | | | | | | | | | | | | | | |
-**7** | | | | | | | | | | | | | | | | |
+**7** | | | | | | | | | | | | | [b](0xb7-b) | | | |
 **8** | | | | | | | | | | | | | | | | |
-**9** | | | | | | | | | | | [b](0xb7-b) | | [bf](0xb9-bf) | | | |
+**9** | | | | | | | | | | | | | [bf](0xb9-bf) | | | |
 **a** | | | | | | | | | | | | | | | | |
 **b** | | | | | | | | | | | | | | | | |
 **c** | | | | | | | | | | | | | | | | |
@@ -160,3 +160,4 @@ Push a 16-bit error identifier onto the stack. GameMaker: Studio uses this instr
 Bits | Description
 -----|------------
 16 | 16-bit signed integer
+
