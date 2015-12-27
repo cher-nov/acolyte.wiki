@@ -187,8 +187,8 @@ The `xor` instruction performs a bitwise XOR operation on the two values at the 
 
 Bits | Description
 -----|------------
-4 | [Type](#vm-types) of top of stack
-4 | [Type](#vm-types) of result
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
 
 This instruction is analogous to the `^` operator.
 
@@ -209,8 +209,8 @@ The `sal` instruction arithmetic left-shifts the second value on the stack by th
 
 Bits | Description
 -----|------------
-4 | [Type](#vm-types) of top of stack
-4 | [Type](#vm-types) of result
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
 
 This instruction is analogous to the `<<` operator.
 
@@ -220,8 +220,8 @@ The `sar` instruction arithmetic right-shifts the second value on the stack by t
 
 Bits | Description
 -----|------------
-4 | [Type](#vm-types) of top of stack
-4 | [Type](#vm-types) of result
+4 | [Type](#vm-types) of first stack slot (top)
+4 | [Type](#vm-types) of second stack slot
 
 This instruction is analogous to the `>>` operator.
 
