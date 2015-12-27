@@ -67,7 +67,7 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 
 0x | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | a | b | c | d | e | f
 ---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---
-**0** | | | | | | | | | | | | | [push](#0xc0-push) | | | |
+**0** | | [shr](#0x10-shr)| | | | | | | | | | | [push](#0xc0-push) | | | |
 **1** | | [slt](#0x11-slt) | | | [pop](#0x41-pop) | | | | | | | | | | | |
 **2** | | [sle](#0x12-sle) | | | | | | | [dup](#0x82-dup) | | | | | | | |
 **3** | [conv](#0x03-conv) | [seq](#0x13-seq) | | | | | | | | | | | | | | |
@@ -79,10 +79,10 @@ To decipher an opcode using the following table, lookup the byte nibbles horizon
 **9** | [sub](#0x09-sub) | | | | | | | | | | | [bf](#0xb9-bf) | | | | |
 **a** | [and](#0x0a-and) | | | | | | | | | | | | | [call](#0xda-call) | | |
 **b** | [or](#0x0b-or) | | | | | | | | | | | [pushenv](#0xbb-pushenv) | | | | |
-**c** | | | | | | | | | | | | [popenv](#0xbc-popenv) | | | | |
+**c** | [xor](#0x0c-xor)| | | | | | | | | | | [popenv](#0xbc-popenv) | | | | |
 **d** | | | | | | | | | | [ret](#0x9d-ret) | | | | | | |
 **e** | [not](#0x0e-not) | | | | | | | | | [exit](#0x9e-exit) | | | | | | |
-**f** | | | | | | | | | | [popz](#0x9f-popz) | | | | | | [break](#0xff-break) |
+**f** | [shl](#0x0f-shl)| | | | | | | | | [popz](#0x9f-popz) | | | | | | [break](#0xff-break) |
 
 ### 0x03: conv
 
@@ -181,6 +181,17 @@ Bits | Description
 
 This instruction is analogous to the `|` operator.
 
+### 0x0c: xor
+
+The `xor` instruction performs a bitwise XOR operation on the two values at the top of the stack. The result is pushed onto the top of the stack as the type of the left operand and the two slots on the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of top of stack
+4 | [Type](#vm-types) of result
+
+This instruction is analogous to the `^` operator.
+
 ### 0x0e: not
 
 The `not` instruction performs a bitwise NOT operation on the value at the top of the stack. The result is pushed onto the top of the stack in the indicated type and the slot previously on the stack is removed. The structure of the instruction is as follows;
@@ -191,6 +202,28 @@ Bits | Description
 4 | [Type](#vm-types) of result
 
 This instruction is analogous to the `!` operator.
+
+### 0x0f: shl
+
+The `shl` instruction bit shifts the second value on the stack left by the value on the top of the stack. The result is pushed onto the top of the stack as a variable and the two slots on the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of top of stack
+4 | [Type](#vm-types) of result
+
+This instruction is analogous to the `<<` operator.
+
+### 0x10: shr
+
+The `shr` instruction bit shifts the second value on the stack right by the value on the top of the stack. The result is pushed onto the top of the stack as a variable and the two slots on the stack are removed. The structure of this instruction is as follows;
+
+Bits | Description
+-----|------------
+4 | [Type](#vm-types) of top of stack
+4 | [Type](#vm-types) of result
+
+This instruction is analogous to the `>>` operator.
 
 ### 0x11: slt
 
