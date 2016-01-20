@@ -45,6 +45,7 @@ Value | Equivalence | Description
 -2| other | The other instance
 -3| all | All instances in the room
 -4| noone | Nobody
+-5| global | The global instance
 n/a | n/a | A specific instance ID
 
 ## Calling Convention
