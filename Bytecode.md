@@ -311,6 +311,7 @@ The `dup` instruction duplicates the value at the top of the stack, consuming an
 Bits | Description
 -----|------------
 8 | [Type](#vm-types) of top of stack
+16| 0 = Dup only the top item of the stack, 1 = Dup the top two items on the stack
 
 ### 0x9d: ret
 
