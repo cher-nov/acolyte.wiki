@@ -369,20 +369,24 @@ Bits | Description
 
 ### 0xbb: pushenv
 
-Pushes the current environment onto the environmental stack and creates a new environment in the context of the [instance](#instance-identifiers) on the top of the stack. The structure of this instruction is as follows;
+Pushes the current environment onto the environmental stack and creates a new environment in the context of the [instance](#instance-identifiers) on the top of the stack.  This is the start of the "with" statement.   
+
+The structure of this instruction is as follows;
 
 Bits | Description
 -----|------------
-24 | 24-bit signed integer number of standard size instructions (32-bits each) to jump on error
+24 | 24-bit signed integer number of standard size instructions to jump on exit of the environment push
 
 ### 0xbc: popenv
 
-Discards the current environment and restores the previous environment from the environmental stack. The structure of this instruction is as follows;
+Discards the current environment and restores the previous environment from the environmental stack. It points to a branch that will jump to the old environment.
+
+The structure of this instruction is as follows;
 
 Bits | Description
 -----|------------
-8 | Unknown
-16 | 16-bit signed integer number of standard size instructions (32-bits each) pointer to corresponding [pushenv](#0xbb-pushenv). Usage is unknown.
+24 | 24-bit signed integer number of standard size instructions (32-bits each) to  corresponding pushenv or a branch to continue the old enviroment 
+
 
 ### 0xc0: push
 
